@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Lanterns — a trick-taking card duel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">★</span> TIDEBOUND LANTERNS</div>
+    <div id="cycle-legend" aria-label="Suit cycle">
+      <span class="suit-ember">▲ Ember</span> burns
+      <span class="suit-leaf">✿ Leaf</span> drinks
+      <span class="suit-tide">≋ Tide</span> douses
+      <span class="suit-ember">▲ Ember</span>
+      <span class="legend-dot">·</span>
+      <span class="suit-star">★ Star</span> trumps all
+      <span class="legend-dot">·</span>
+      <span class="legend-one">1 topples 9</span>
+    </div>
+    <button id="mute-btn" type="button" aria-label="Toggle sound">♪ Sound on</button>
+  </header>
+
+  <section id="opponent-zone" class="zone">
+    <div class="duelist" id="opponent-panel">
+      <div class="avatar avatar-warden" aria-hidden="true">♟</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">The Lantern Warden <span class="tag">OPPONENT · open hand</span></div>
+        <div class="life-row"><span class="heart">♥</span><span id="opp-life" class="life-num">24</span>
+          <span class="life-bar"><span id="opp-life-fill" class="life-fill opp"></span></span>
+          <span id="opp-lanterns" class="lanterns" aria-label="Opponent lanterns"></span>
+        </div>
+      </div>
+      <div class="deck-count" id="deck-count">Deck 24</div>
+    </div>
+    <div id="opp-hand" class="hand hand-opp" aria-label="Opponent hand"></div>
+  </section>
+
+  <section id="arena">
+    <div id="trick-banner" role="status" aria-live="polite">Light the lanterns. Empty the Warden's heart.</div>
+    <div id="played-row">
+      <div class="played-slot"><div class="slot-label">WARDEN PLAYS</div><div id="opp-played" class="slot"></div></div>
+      <div id="versus">VS</div>
+      <div class="played-slot"><div class="slot-label">YOU PLAY</div><div id="player-played" class="slot"></div></div>
+    </div>
+    <div id="hint-line">Click a card — or press 1–6. Hover a card to preview the trick.</div>
+  </section>
+
+  <section id="player-zone" class="zone">
+    <div id="player-hand" class="hand hand-player" aria-label="Your hand"></div>
+    <div class="duelist" id="player-panel">
+      <div class="avatar avatar-you" aria-hidden="true">✦</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">You, the Tidekeeper <span class="tag tag-you">YOUR HAND</span></div>
+        <div class="life-row"><span class="heart">♥</span><span id="player-life" class="life-num">24</span>
+          <span class="life-bar"><span id="player-life-fill" class="life-fill you"></span></span>
+          <span id="player-lanterns" class="lanterns" aria-label="Your lanterns"></span>
+        </div>
+      </div>
+      <div class="deck-count" id="trick-count">Trick 1</div>
+    </div>
+  </section>
+
+  <div id="overlay" class="overlay">
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
